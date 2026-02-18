@@ -1,0 +1,207 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Toy Box Shop (frontend: catalog, product details, cart, checkout)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Public homepage with brand intro, navigation, category browsing, and name search entry points.",
+      "acceptanceCriteria": [
+        "Homepage loads without authentication and clearly presents the toy store brand, a short tagline, and primary navigation.",
+        "Users can browse toys by category and filter/search by toy name from the UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app shell with top-level layout (header/footer) and route wiring for Home and Catalog entry points; include primary navigation links for categories and a search field that navigates to the catalog with the query applied."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create a public homepage introducing Toy Box Shop with hero section, category shortcuts (Plush/Blocks/Educational/Outdoor), and a search CTA that routes to the catalog; use shadcn-ui (selected component) primitives where available for consistent UI composition. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create a reusable header with brand mark, primary navigation (categories + catalog), and a search input that updates catalog filters; use shadcn-ui (selected component) components (e.g., Button/Input) where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "create",
+          "description": "Create the catalog browsing page that supports category filtering and name search; read query params from the URL so homepage navigation/search can drive the catalog state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Responsive product catalog grid with product cards and a product details view with Add to Cart.",
+      "acceptanceCriteria": [
+        "Catalog grid renders on desktop and mobile sizes.",
+        "Each product card shows name and price and uses an image asset.",
+        "Product details view is reachable from the catalog and includes name, price, description, and Add to Cart."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a responsive product card displaying image, name, and price; clicking navigates to the product details route; use shadcn-ui (selected component) Card/Button patterns where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "modify",
+          "description": "Render toys in a responsive grid using ProductCard; load toys from the backend interface (getAllToys / getToysByCategory) and apply client-side search-by-name filtering for the current result set."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "create",
+          "description": "Create product details view that loads a toy by id from the backend interface (getToyById), displays image/name/price/description, and provides an Add to Cart action; use shadcn-ui (selected component) components where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire routes for catalog and product details views (including navigation from catalog cards to product details)."
+        },
+        {
+          "path": "frontend/src/hooks/useToys.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for loading toy lists and individual toys via the typed backend interface in frontend/src/backend.d.ts (e.g., getAllToys, getToysByCategory, getToyById), providing loading/error states for the UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Shopping cart with item count, quantity updates, removal, subtotal, and checkout form leading to an order confirmation (no payments).",
+      "acceptanceCriteria": [
+        "Users can add items to cart and see an updated cart item count.",
+        "Users can change quantity and remove items; subtotal updates correctly.",
+        "Checkout form validates required fields and displays an order confirmation summary after submission.",
+        "No external payment integrations are included."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/cart/cartTypes.ts",
+          "operation": "create",
+          "description": "Define cart item/types used across cart UI (toy id/name/price/image, quantity) and order summary structures for confirmation display."
+        },
+        {
+          "path": "frontend/src/cart/CartContext.tsx",
+          "operation": "create",
+          "description": "Implement a CartProvider + useCart hook supporting add item, remove item, adjust quantity, clear cart, cart count, and subtotal calculation; persist cart state to localStorage for refresh resilience."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Display a cart item count badge and provide navigation to the cart page; use shadcn-ui (selected component) Badge/Button patterns where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create cart page listing items with quantity controls, remove action, and computed subtotal; include a CTA to proceed to checkout; use shadcn-ui (selected component) components where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create a simple checkout form (name, email, shipping address) with required-field validation; on submit, store an order summary in memory (or sessionStorage) and navigate to confirmation; explicitly exclude any payment steps."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create order confirmation screen showing submitted customer info and cart summary totals; provide a \"Back to catalog\" CTA and clear the cart after successful confirmation display."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Wire Add to Cart action to CartContext and provide user feedback (e.g., button state) after adding."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the app routes with CartProvider and add route wiring for Cart, Checkout, and Order Confirmation pages (including navigation flow cart -> checkout -> confirmation)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a cohesive playful (non blue/purple-dominant) theme across the entire UI using Tailwind and composed UI library components.",
+      "acceptanceCriteria": [
+        "UI uses a consistent palette and typography that matches a playful toy-store aesthetic and avoids a blue/purple-dominant theme.",
+        "Theme is applied consistently across header, catalog, product details, cart, and checkout.",
+        "No edits are made to any immutable/read-only UI component source paths; they are only composed/consumed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global Tailwind entry styles and CSS variables used by the component library theme (shadcn-ui); set a warm playful palette (e.g., coral/orange/yellow/green accents) and typography defaults; ensure the theme is applied app-wide without editing any immutable component sources."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extension (tokens/typography where needed) to support the playful toy-store aesthetic and consistent spacing; keep colors aligned to the warm palette and avoid blue/purple dominance."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure layout components (header/main/footer containers) consistently apply theme classes (backgrounds, typography, spacing) across all pages; compose (do not modify) any shadcn-ui (selected component) sources. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "create",
+          "description": "Create a simple themed footer (store note, links) consistent with the playful palette and typography."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add and use generated static brand/category/product placeholder images from frontend/public/assets/generated throughout the UI.",
+      "acceptanceCriteria": [
+        "All required generated images are present in frontend/public/assets/generated.",
+        "Homepage hero and header use the generated brand assets.",
+        "Catalog/product cards render using the generated placeholder/product imagery where applicable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/toy-store-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset file at the exact required path for use in header/homepage branding."
+        },
+        {
+          "path": "frontend/public/assets/generated/toy-store-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero banner asset file at the exact required path for use on the homepage hero section."
+        },
+        {
+          "path": "frontend/public/assets/generated/category-icons-set.dim_1024x256.png",
+          "operation": "create",
+          "description": "Add the generated category icons set asset file at the exact required path for use in homepage/category navigation."
+        },
+        {
+          "path": "frontend/public/assets/generated/toy-placeholder.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated product placeholder image asset file at the exact required path for use in catalog/product details when a specific toy image is unavailable."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Wire frontend/public/assets/generated/toy-store-logo.dim_512x512.png into the header brand area (as an <img>) and ensure it scales well on mobile/desktop."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire frontend/public/assets/generated/toy-store-hero.dim_1600x600.png into the homepage hero and use frontend/public/assets/generated/category-icons-set.dim_1024x256.png for the four category shortcut tiles."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/toy-placeholder.dim_800x800.png as the default product image when the toy record image filename is missing or cannot be resolved."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/toy-placeholder.dim_800x800.png as the fallback hero image for the product details page when needed."
+        }
+      ]
+    }
+  ]
+}

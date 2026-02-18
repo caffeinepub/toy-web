@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Root application component with TanStack Router setup, defining all routes (home, catalog, product details, cart, checkout, confirmation) and wrapping the app with CartProvider and a shared Layout component.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching toy data from the backend, including getAllToys, getToysByCategory, and getToyById with proper loading states and actor integration.",
+  "frontend/src/cart/cartTypes.ts": "TypeScript type definitions for cart items and order summary structures used throughout the shopping cart flow.",
+  "frontend/src/cart/CartContext.tsx": "React Context provider managing shopping cart state with localStorage persistence, including add/remove/update quantity operations and computed values (item count, subtotal).",
+  "frontend/src/components/Header.tsx": "Sticky header component with logo, category navigation, search input, and cart icon with item count badge.",
+  "frontend/src/components/Footer.tsx": "Footer component with branding, copyright notice, and Caffeine.ai attribution with proper UTM tracking.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card component displaying toy image, name, category, and price with hover effects and navigation to product details.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero section, category shortcuts (Plush, Blocks, Educational, Outdoor), and feature highlights showcasing the toy store brand.",
+  "frontend/src/pages/CatalogPage.tsx": "Product catalog page with category filtering, search by name functionality, and responsive grid layout of product cards.",
+  "frontend/src/pages/ProductDetailsPage.tsx": "Individual product detail page showing full toy information (image, name, price, description) with Add to Cart functionality and visual feedback.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page displaying cart items with quantity controls, remove buttons, subtotal calculation, and checkout CTA.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout form page collecting shipping information (name, email, address, city, ZIP) with validation and order summary display.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page showing submitted customer information and order details after successful checkout, with cart clearing functionality.",
+  "frontend/src/index.css": "Global styles with OKLCH-based warm, playful color palette (coral/orange/yellow accents) for both light and dark modes, avoiding blue/purple dominance.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom color tokens, typography, border radius, and animation settings aligned with the playful toy store aesthetic."
+}

@@ -1,0 +1,114 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-toy-store-website-with-a-public-homepage-that-introduces-the-shop-and-provides-navigation-to-browse-toys-by-category-e-g-plush-building-blocks-educational-outdoor-and-search-by-name",
+      "featureTitle": "Create a toy store website with a public homepage that introduces the shop and provides navigation to browse toys by category (e.g., Plush, Building Blocks, Educational, Outdoor) and search by name.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-product-catalog-ui-that-shows-toys-in-a-responsive-grid-with-at-minimum-name-price-and-image-clicking-a-toy-opens-a-product-details-view-with-description-and-an-add-to-cart-action",
+      "featureTitle": "Implement a product catalog UI that shows toys in a responsive grid with, at minimum, name, price, and image; clicking a toy opens a product details view with description and an Add to Cart action.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-shopping-cart-experience-cart-drawer-page-quantity-adjustments-remove-item-subtotal-calculation-and-a-simple-checkout-form-name-email-shipping-address-that-shows-an-order-confirmation-screen-no-payments",
+      "featureTitle": "Add a shopping cart experience: cart drawer/page, quantity adjustments, remove item, subtotal calculation, and a simple checkout form (name, email, shipping address) that shows an order confirmation screen (no payments).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/cart/CartContext.tsx",
+        "frontend/src/cart/cartTypes.ts",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-playful-visual-theme-not-blue-purple-for-a-toy-store-across-the-entire-ui-colors-typography-spacing-and-components-using-tailwind-existing-ui-component-library-without-modifying-read-only-component-sources",
+      "featureTitle": "Apply a coherent, playful visual theme (not blue/purple) for a toy store across the entire UI (colors, typography, spacing, and components), using Tailwind + existing UI component library without modifying read-only component sources.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-for-the-toy-store-logo-hero-category-icons-product-placeholders-under-frontend-public-assets-generated-and-use-them-throughout-the-ui",
+      "featureTitle": "Add generated static image assets for the toy store (logo/hero/category icons/product placeholders) under frontend/public/assets/generated and use them throughout the UI.",
+      "files": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

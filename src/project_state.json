@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Toy store website project (web app).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Playful toy store logo with simple mascot icon, warm colors (toy-store-logo.dim_512x512.png)\n- Bright, friendly hero banner illustration featuring assorted toys on a shelf, warm palette (toy-store-hero.dim_1600x600.png)\n- Set of 4 category icons in a consistent style: Plush, Blocks, Educational, Outdoor (category-icons-set.dim_1024x256.png)\n- Generic toy product placeholder illustration in the same style (toy-placeholder.dim_800x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-toy-store-website-with-a-public-homepage-that-introduces-the-shop-and-provides-navigation-to-browse-toys-by-category-e-g-plush-building-blocks-educational-outdoor-and-search-by-name",
+      "title": "Create a toy store website with a public homepage that introduces the shop and provides navigation to browse toys by category (e.g., Plush, Building Blocks, Educational, Outdoor) and search by name.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-product-catalog-ui-that-shows-toys-in-a-responsive-grid-with-at-minimum-name-price-and-image-clicking-a-toy-opens-a-product-details-view-with-description-and-an-add-to-cart-action",
+      "title": "Implement a product catalog UI that shows toys in a responsive grid with, at minimum, name, price, and image; clicking a toy opens a product details view with description and an Add to Cart action.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-shopping-cart-experience-cart-drawer-page-quantity-adjustments-remove-item-subtotal-calculation-and-a-simple-checkout-form-name-email-shipping-address-that-shows-an-order-confirmation-screen-no-payments",
+      "title": "Add a shopping cart experience: cart drawer/page, quantity adjustments, remove item, subtotal calculation, and a simple checkout form (name, email, shipping address) that shows an order confirmation screen (no payments).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-playful-visual-theme-not-blue-purple-for-a-toy-store-across-the-entire-ui-colors-typography-spacing-and-components-using-tailwind-existing-ui-component-library-without-modifying-read-only-component-sources",
+      "title": "Apply a coherent, playful visual theme (not blue/purple) for a toy store across the entire UI (colors, typography, spacing, and components), using Tailwind + existing UI component library without modifying read-only component sources.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-for-the-toy-store-logo-hero-category-icons-product-placeholders-under-frontend-public-assets-generated-and-use-them-throughout-the-ui",
+      "title": "Add generated static image assets for the toy store (logo/hero/category icons/product placeholders) under frontend/public/assets/generated and use them throughout the UI.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website for a toy store.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Provide a basic backend toy catalog API in the single Motoko main actor that serves a list of toys (id, name, category, price, image filename, description) to the frontend via query calls.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Toy Box Shop",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

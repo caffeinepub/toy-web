@@ -1,0 +1,147 @@
+{
+  "kind": "build_request",
+  "title": "Toy store website (catalog, product details, cart, checkout form)",
+  "projectName": "Toy Box Shop",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a toy store website with a public homepage that introduces the shop and provides navigation to browse toys by category (e.g., Plush, Building Blocks, Educational, Outdoor) and search by name.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "give me a website  (in which  a store of toys"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage loads without authentication and clearly presents the toy store brand, a short tagline, and primary navigation.",
+        "Users can browse toys by category and filter/search by toy name from the UI."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a product catalog UI that shows toys in a responsive grid with, at minimum, name, price, and image; clicking a toy opens a product details view with description and an Add to Cart action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "give me a website  (in which  a store of toys"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Catalog grid renders on desktop and mobile sizes.",
+        "Each product card shows name and price and uses an image asset.",
+        "Product details view is reachable from the catalog and includes name, price, description, and Add to Cart."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a shopping cart experience: cart drawer/page, quantity adjustments, remove item, subtotal calculation, and a simple checkout form (name, email, shipping address) that shows an order confirmation screen (no payments).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "give me a website  (in which  a store of toys"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add items to cart and see an updated cart item count.",
+        "Users can change quantity and remove items; subtotal updates correctly.",
+        "Checkout form validates required fields and displays an order confirmation summary after submission.",
+        "No external payment integrations are included."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Provide a basic backend toy catalog API in the single Motoko main actor that serves a list of toys (id, name, category, price, image filename, description) to the frontend via query calls.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "give me a website  (in which  a store of toys"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a query method that returns an array of toy records with the required fields.",
+        "Frontend successfully loads the catalog from the backend and renders it.",
+        "No admin CRUD UI is required."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a coherent, playful visual theme (not blue/purple) for a toy store across the entire UI (colors, typography, spacing, and components), using Tailwind + existing UI component library without modifying read-only component sources.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "give me a website  (in which  a store of toys"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses a consistent palette and typography that matches a playful toy-store aesthetic and avoids a blue/purple-dominant theme.",
+        "Theme is applied consistently across header, catalog, product details, cart, and checkout.",
+        "No edits are made to any immutable/read-only UI component source paths; they are only composed/consumed."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add generated static image assets for the toy store (logo/hero/category icons/product placeholders) under frontend/public/assets/generated and use them throughout the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "give me a website  (in which  a store of toys"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required generated images are present in frontend/public/assets/generated.",
+        "Homepage hero and header use the generated brand assets.",
+        "Catalog/product cards render using the generated placeholder/product imagery where applicable."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor; put all Motoko logic in the main actor file.",
+    "Do not modify any frontend files under the immutablePaths listed in SYSTEM_CONTEXT; compose those components instead.",
+    "No third-party authentication providers; Internet Identity is the only supported auth (and is not required for this basic store).",
+    "Do not add external databases or non-supported backend languages/frameworks."
+  ],
+  "nonGoals": [
+    "Online payments (Stripe/other) and real transaction processing.",
+    "Shipping rate calculation, tax calculation, or order fulfillment integrations.",
+    "Admin dashboard for managing products (CRUD).",
+    "Real-time features (WebSockets/chat/push notifications)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Playful toy store logo with simple mascot icon, warm colors (toy-store-logo.dim_512x512.png)",
+      "Bright, friendly hero banner illustration featuring assorted toys on a shelf, warm palette (toy-store-hero.dim_1600x600.png)",
+      "Set of 4 category icons in a consistent style: Plush, Blocks, Educational, Outdoor (category-icons-set.dim_1024x256.png)",
+      "Generic toy product placeholder illustration in the same style (toy-placeholder.dim_800x800.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
